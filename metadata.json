@@ -1,0 +1,6 @@
+{
+  "name": "Al-Sadiq Quran",
+  "description": "Shia Islamic Toolkit & International Online Quran Academy Management App for Alsadiqonlinequranacademy.com",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

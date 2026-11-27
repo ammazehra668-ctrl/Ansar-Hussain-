@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized academy administrator entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "displayName": { "type": "string", "description": "Admin display name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "displayName", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Academy member profile (student, parent, or teacher applicant).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Full name." },
+        "country": { "type": "string", "description": "Country of residence." },
+        "timezone": { "type": "string", "description": "Local timezone label." },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher_applicant", "teacher", "admin"],
+          "description": "Academy role."
+        },
+        "preferredCourse": { "type": "string", "description": "Optional preferred Quran course." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "country", "timezone", "role", "createdAt", "updatedAt"]
+    },
+    "UserBookmark": {
+      "title": "UserBookmark",
+      "description": "User-saved Quran ayah, dua, or tasbeeh milestone.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["quran", "dua", "tasbeeh"] },
+        "refKey": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "countValue": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "refKey", "title", "createdAt", "updatedAt"]
+    },
+    "AcademyTeacher": {
+      "title": "AcademyTeacher",
+      "description": "Public-safe instructor profile for Al-Sadiq Online Quran Academy.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "specialties": { "type": "array" },
+        "languages": { "type": "array" },
+        "timezone": { "type": "string" },
+        "experienceYears": { "type": "integer" },
+        "bio": { "type": "string" },
+        "linkedUid": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public_directory", "archived"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "title", "specialties", "languages", "timezone", "experienceYears", "bio", "visibility", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "EnrollmentRequest": {
+      "title": "EnrollmentRequest",
+      "description": "Student admission and free trial class request.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentAge": { "type": "integer" },
+        "country": { "type": "string" },
+        "timezone": { "type": "string" },
+        "courseName": { "type": "string" },
+        "preferredDays": { "type": "string" },
+        "preferredTime": { "type": "string" },
+        "contactHandle": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "active", "cancelled"] },
+        "assignedTeacherUid": { "type": "string" },
+        "assignedTeacherName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "studentAge", "country", "timezone", "courseName", "preferredDays", "preferredTime", "contactHandle", "status", "createdAt", "updatedAt"]
+    },
+    "ClassSession": {
+      "title": "ClassSession",
+      "description": "Scheduled online Quran class linking student, teacher, and meeting link.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "courseName": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "scheduleDay": { "type": "string" },
+        "scheduleTimeUtc": { "type": "string" },
+        "meetingUrl": { "type": "string" },
+        "currentLesson": { "type": "string" },
+        "status": { "type": "string", "enum": ["scheduled", "live", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "courseName", "studentUid", "studentName", "teacherUid", "teacherName", "participantUids", "scheduleDay", "scheduleTimeUtc", "status", "createdAt", "updatedAt"]
+    },
+    "ProgressReport": {
+      "title": "ProgressReport",
+      "description": "Lesson evaluation and Sabaq/Tajweed progress report for a student.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "surahOrLesson": { "type": "string" },
+        "tajweedScore": { "type": "integer" },
+        "memorizationNote": { "type": "string" },
+        "homework": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "teacherUid", "teacherName", "participantUids", "surahOrLesson", "tajweedScore", "memorizationNote", "createdAt", "updatedAt"]
+    },
+    "AcademyAnnouncement": {
+      "title": "AcademyAnnouncement",
+      "description": "Official academy broadcast for students and teachers.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["academy_public", "archived"] },
+        "authorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "visibility", "authorUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role documents"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Member profiles"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/UserBookmark" },
+      "description": "Per-user saved Quran, dua, and tasbeeh bookmarks"
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/AcademyTeacher" },
+      "description": "Verified academy teachers directory"
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/EnrollmentRequest" },
+      "description": "International student enrollment and trial requests"
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassSession" },
+      "description": "Scheduled online Quran classes"
+    },
+    "/progress/{reportId}": {
+      "schema": { "$ref": "#/entities/ProgressReport" },
+      "description": "Student Tajweed and memorization progress reports"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/AcademyAnnouncement" },
+      "description": "Academy announcements"
+    }
+  }
+}

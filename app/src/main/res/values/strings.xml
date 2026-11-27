@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Al-Sadiq Quran</string>
+    <string name="academy_full_name">Al-Sadiq Online Quran Academy</string>
+    <string name="academy_website">https://alsadiqonlinequranacademy.com</string>
+    <string name="academy_tagline">International Shia Quran, Tajweed &amp; Ahlulbayt Studies</string>
+    <string name="nav_sanctuary">Home</string>
+    <string name="nav_quran">Quran</string>
+    <string name="nav_duas">Duas</string>
+    <string name="nav_toolkit">Qibla &amp; Tasbeeh</string>
+    <string name="nav_academy">Academy</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="error_generic">Unable to complete request. Please try again.</string>
+</resources>
